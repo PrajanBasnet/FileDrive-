@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import SideBar from "./SideBar";
 
 function Dashboard() {
   const [show, SetShow] = useState(false);
@@ -52,16 +53,7 @@ useEffect(()=>{
 },[])
   return (
     <div className="dashboard">
-      <div className="sidebar">
-        <button className="sidebar-btn" onClick={(e) => toggleModel()}>Add Folder</button>
-        <button className="sidebar-btn">Add File</button>
-        <div >
-            {folder.map((f)=>(
-              
-              <button key={f.id} className="sidebar-btn">{f.name}</button>
-            ))}
-        </div>
-      </div>
+            <SideBar folder={folder} toggleModel={toggleModel}></SideBar>
       <div className="content">
         <h1>Dashboard</h1>
       </div>
