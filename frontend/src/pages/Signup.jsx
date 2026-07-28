@@ -16,7 +16,7 @@ function Signup() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, password }),
       })
-      const data = res.json();
+      const data = await res.json();
       if (!res.ok) {
         SetError(data.error || 'Signup Failed')
         return;

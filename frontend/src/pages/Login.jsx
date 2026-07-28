@@ -17,7 +17,7 @@ function Login() {
         headers:{'Content-Type':'application/json'},
         body:JSON.stringify({name,password})
       });
-      const data =await  res.json();
+      const data = await  res.json();
 
       if(!res.ok){
         SetError(data.error || 'Signup Failed');
@@ -26,7 +26,6 @@ function Login() {
       navigate("/dashboard");
     } catch (error) {
            SetError(error.message || "Login Failed");
-
     }
   }
   return (

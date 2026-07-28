@@ -10,6 +10,7 @@ const isGuest = (req,res,next) =>{
     res.status(401).json({message:"Already Authenticated"});
 }
 router.get("/me",getMe);
+
 router.post("/signup",isGuest,SignupPost);
 router.post("/login",isGuest,loginPost);
 router.post("/logout", logout);
